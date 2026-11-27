@@ -246,7 +246,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     display: block;
     pointer-events: none;
     -webkit-user-drag: none;
-    filter: drop-shadow(0 12px 14px rgba(90, 60, 20, 0.35));
+    /* единый контраст: тёплая вуаль + лёгкое затемнение к тону дивана */
+    filter: sepia(0.22) saturate(0.85) brightness(0.93) drop-shadow(0 14px 16px rgba(80, 55, 20, 0.40));
   }
 
   /* Картинка при клике скрыта по умолчанию, показывается поверх обычной */
