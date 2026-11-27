@@ -222,22 +222,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     width: 100%;
   }
 
-  /* Кузя-спрайт сидит на диване с фона (по нему тапаем) */
+  /* Кнопка-котик (картинка вместо эмодзи) */
   #cat-button {
-    position: absolute;
-    left: 50%;
-    bottom: 50%;
-    width: clamp(130px, 36vw, 175px);
-    transform: translateX(-50%);
+    position: relative;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
     cursor: pointer;
-    transition: transform 0.08s ease;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
     touch-action: manipulation;
-    -webkit-user-drag: none;
+    box-shadow:
+      0 14px 0 #e07b00,
+      0 24px 34px rgba(224, 123, 0, 0.45),
+      inset 0 0 0 6px rgba(255, 255, 255, 0.55);
   }
 
   #cat-button img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    border-radius: 50%;
     display: block;
     pointer-events: none;
     -webkit-user-drag: none;
@@ -258,7 +261,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 
   #cat-button.pressed {
-    transform: translateX(-50%) scale(0.93) translateY(6px);
+    transform: scale(0.93) translateY(8px);
+    box-shadow:
+      0 5px 0 #e07b00,
+      0 10px 18px rgba(224, 123, 0, 0.4),
+      inset 0 0 0 6px rgba(255, 255, 255, 0.55);
   }
 
   /* --- Тамагочи-состояния Кузи (приоритет ниже, чем pressed) --- */
@@ -793,13 +800,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div id="cat-zone">
           <div id="cat-button">
             <div id="speech-bubble"></div>
-            <img id="cat-img-normal" src="cat-normal.png" alt="Кузя">
-            <img id="cat-img-click" src="cat-click.png" alt="Кузя радуется">
-            <img id="cat-img-sleepy" src="cat-sleepy.png" alt="Кузя спит">
-            <img id="cat-img-sad" src="cat-sad.png" alt="Кузя грустит">
-            <img id="cat-img-dirty" src="cat-dirty.png" alt="Кузя грязный">
-            <img id="cat-img-hungry" src="cat-hungry.png" alt="Кузя голодный">
-            <img id="cat-img-happy" src="cat-happy.png" alt="Кузя очень счастлив">
+            <img id="cat-img-normal" src="cat-normal.jpg" alt="Кузя">
+            <img id="cat-img-click" src="cat-click.jpg" alt="Кузя радуется">
+            <img id="cat-img-sleepy" src="cat-sleepy.jpg" alt="Кузя спит">
+            <img id="cat-img-sad" src="cat-sad.jpg" alt="Кузя грустит">
+            <img id="cat-img-dirty" src="cat-dirty.jpg" alt="Кузя грязный">
+            <img id="cat-img-hungry" src="cat-hungry.jpg" alt="Кузя голодный">
+            <img id="cat-img-happy" src="cat-happy.jpg" alt="Кузя очень счастлив">
           </div>
       </div>
 
