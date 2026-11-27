@@ -62,8 +62,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 
   body {
-    background: #8a6a45;
-    perspective: 1000px;
+    background: #8a6a45 url("sofa.jpg") center / cover no-repeat;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -79,7 +78,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     height: 100vh;   /* запасной вариант для старых браузеров */
     height: 100dvh;  /* динамическая высота — учитывает скрытие/появление адресной строки */
     max-height: 900px;
-    background: transparent;
+    background:
+      linear-gradient(180deg, rgba(255, 246, 224, 0.25) 0%, rgba(255, 227, 176, 0.25) 100%),
+      #8a6a45 url("sofa.jpg") center / cover no-repeat;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -89,35 +90,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   @media (min-width: 500px) {
     #app { border-radius: 32px; margin: 20px 0; }
-  }
-
-  /* ============================================================
-     ФОНОВЫЙ СЛОЙ КОМНАТЫ (живой параллакс)
-     ============================================================ */
-  #bg-layer {
-    position: fixed;
-    inset: -30px; /* запас, чтобы при сдвиге не появлялись полосы */
-    z-index: -1;
-    background:
-      linear-gradient(180deg, rgba(255, 246, 224, 0.22) 0%, rgba(255, 227, 176, 0.22) 100%),
-      #8a6a45 url("sofa.jpg") center / cover no-repeat;
-    transform: scale(1.15);
-    will-change: transform;
-  }
-
-  /* Световой блик, следующий за пальцем/курсором */
-  #app::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 5;
-    border-radius: inherit;
-    background: radial-gradient(
-      circle at var(--mx, 50%) var(--my, 50%),
-      rgba(255, 255, 255, 0.16) 0%,
-      rgba(255, 255, 255, 0) 45%
-    );
   }
 
   /* ============================================================
@@ -255,28 +227,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     width: 100%;
   }
 
-  /* Кнопка-котик (картинка вместо эмодзи) */
+  /* Кузя-спрайт сидит на диване из фона (по нему тапаем) */
   #cat-button {
-    position: relative;
-    width: 260px;
-    height: 260px;
-    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    width: clamp(130px, 36vw, 175px);
+    transform: translateX(-50%);
     cursor: pointer;
-    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    transition: transform 0.08s ease;
     touch-action: manipulation;
-    box-shadow:
-      0 14px 0 #e07b00,
-      0 24px 34px rgba(224, 123, 0, 0.45),
-      inset 0 0 0 6px rgba(255, 255, 255, 0.55);
+    -webkit-user-drag: none;
   }
 
   #cat-button img {
     width: 100%;
-    height: 100%;
-    border-radius: 50%;
+    height: auto;
     display: block;
     pointer-events: none;
     -webkit-user-drag: none;
+    filter: drop-shadow(0 12px 14px rgba(90, 60, 20, 0.35));
   }
 
   /* Картинка при клике скрыта по умолчанию, показывается поверх обычной */
@@ -294,11 +264,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 
   #cat-button.pressed {
-    transform: scale(0.93) translateY(8px);
-    box-shadow:
-      0 5px 0 #e07b00,
-      0 10px 18px rgba(224, 123, 0, 0.4),
-      inset 0 0 0 6px rgba(255, 255, 255, 0.55);
+    transform: translateX(-50%) scale(0.93) translateY(6px);
   }
 
   /* --- Тамагочи-состояния Кузи (приоритет ниже, чем pressed) --- */
@@ -928,9 +894,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="boot-text">Мурррр...</div>
 </div>
 
-<!-- Фоновый слой комнаты (параллакс) -->
-<div id="bg-layer"></div>
-
 <div id="app">
 
   <!-- ===================== ШАПКА ===================== -->
@@ -955,13 +918,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div id="cat-zone">
           <div id="cat-button">
             <div id="speech-bubble"></div>
-            <img id="cat-img-normal" src="cat-normal.jpg" alt="Кузя">
-            <img id="cat-img-click" src="cat-click.jpg" alt="Кузя радуется">
-            <img id="cat-img-sleepy" src="cat-sleepy.jpg" alt="Кузя спит">
-            <img id="cat-img-sad" src="cat-sad.jpg" alt="Кузя грустит">
-            <img id="cat-img-dirty" src="cat-dirty.jpg" alt="Кузя грязный">
-            <img id="cat-img-hungry" src="cat-hungry.jpg" alt="Кузя голодный">
-            <img id="cat-img-happy" src="cat-happy.jpg" alt="Кузя очень счастлив">
+            <img id="cat-img-normal" src="cat-normal.png" alt="Кузя">
+            <img id="cat-img-click" src="cat-click.png" alt="Кузя радуется">
+            <img id="cat-img-sleepy" src="cat-sleepy.png" alt="Кузя спит">
+            <img id="cat-img-sad" src="cat-sad.png" alt="Кузя грустит">
+            <img id="cat-img-dirty" src="cat-dirty.png" alt="Кузя грязный">
+            <img id="cat-img-hungry" src="cat-hungry.png" alt="Кузя голодный">
+            <img id="cat-img-happy" src="cat-happy.png" alt="Кузя очень счастлив">
           </div>
       </div>
 
@@ -2409,63 +2372,6 @@ function initGame() {
 }
 
 // Стартуем игру после загрузки страницы
-/* ================================================================
-   ЖИВОЙ ФОН: параллакс комнаты и световой блик за пальцем/курсором
-   ================================================================ */
-(function () {
-  const bg = document.getElementById('bg-layer');
-  const app = document.getElementById('app');
-  let targetX = 0, targetY = 0, curX = 0, curY = 0;
-
-  function setGlare(clientX, clientY) {
-    if (!app) return;
-    const rect = app.getBoundingClientRect();
-    const x = ((clientX - rect.left) / rect.width) * 100;
-    const y = ((clientY - rect.top) / rect.height) * 100;
-    app.style.setProperty('--mx', x + '%');
-    app.style.setProperty('--my', y + '%');
-  }
-
-  // Курсор/палец двигаются — комната чуть смещается в противоположную сторону,
-  // будто заглядываем в неё через окно-рамку приложения
-  document.addEventListener('pointermove', (e) => {
-    const nx = e.clientX / window.innerWidth - 0.5;
-    const ny = e.clientY / window.innerHeight - 0.5;
-    targetX = -nx * 16;
-    targetY = -ny * 12;
-    setGlare(e.clientX, e.clientY);
-  }, { passive: true });
-
-  // Наклон телефона — тот же эффект без касания экрана
-  window.addEventListener('deviceorientation', (e) => {
-    const gamma = Math.max(-30, Math.min(30, e.gamma || 0));
-    const beta = Math.max(-30, Math.min(30, (e.beta || 45) - 45));
-    targetX = -(gamma / 30) * 16;
-    targetY = -(beta / 30) * 12;
-  });
-
-  // iOS просит явное разрешение на датчики — запрашиваем один раз при первом касании
-  document.addEventListener('pointerdown', function askMotion() {
-    try {
-      if (typeof DeviceOrientationEvent !== 'undefined' &&
-          typeof DeviceOrientationEvent.requestPermission === 'function') {
-        DeviceOrientationEvent.requestPermission().catch(() => {});
-      }
-    } catch (err) { /* тихо игнорируем: фон просто не будет двигаться от наклона */ }
-  }, { once: true });
-
-  // Плавная доводка движения фона (inertion)
-  function tick() {
-    curX += (targetX - curX) * 0.08;
-    curY += (targetY - curY) * 0.08;
-    if (bg) {
-      bg.style.transform = 'scale(1.15) translate3d(' + curX.toFixed(2) + 'px, ' + curY.toFixed(2) + 'px, 0)';
-    }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-})();
-
 // Прячем загрузочный экран, когда всё готово
 window.addEventListener('load', () => {
   const bootEl = document.getElementById('boot');
