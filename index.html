@@ -13,7 +13,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>Кузя Кликер — Муркоины</title>
 
 <!-- Favicon (встроен прямо в файл, отдельный файл не нужен) -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffb347'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%23ffffff'%3E%D0%9A%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FF8C1A'/%3E%3Cg fill='%23FFF6E8'%3E%3Cellipse cx='50' cy='64' rx='21' ry='17'/%3E%3Cellipse cx='26' cy='42' rx='9' ry='11'/%3E%3Cellipse cx='41' cy='32' rx='9' ry='11'/%3E%3Cellipse cx='59' cy='32' rx='9' ry='11'/%3E%3Cellipse cx='74' cy='42' rx='9' ry='11'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 
 <!-- Open Graph превью для соцсетей и мессенджеров (Telegram, VK, WhatsApp и т.д.) -->
 <meta property="og:type" content="website">
@@ -30,7 +35,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:image" content="og-image.jpg">
 
 <!-- Цвет темы для мобильных браузеров (строка состояния/адресная строка) -->
-<meta name="theme-color" content="#ffb347">
+<meta name="theme-color" content="#FF8C1A">
 
 <style>
   /* ============================================================
@@ -52,7 +57,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   html, body {
     height: 100%;
     overflow: hidden;
-    font-family: 'Segoe UI', 'Arial Rounded MT Bold', Tahoma, sans-serif;
+    font-family: 'Nunito', 'Segoe UI', Tahoma, sans-serif;
     touch-action: manipulation;
   }
 
@@ -222,81 +227,69 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     width: 100%;
   }
 
-  /* Кнопка-котик (картинка вместо эмодзи) */
+  /* Кнопка-котик: единый плоский персонаж (SVG) */
   #cat-button {
     position: relative;
     width: 260px;
     height: 260px;
     border-radius: 50%;
+    background: #FFF6E8;
+    box-shadow: 0 10px 24px rgba(92, 68, 37, 0.30), inset 0 0 0 5px #FFB347;
     cursor: pointer;
     transition: transform 0.08s ease, box-shadow 0.08s ease;
     touch-action: manipulation;
-    box-shadow:
-      0 14px 0 #e07b00,
-      0 24px 34px rgba(224, 123, 0, 0.45),
-      inset 0 0 0 6px rgba(255, 255, 255, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  #cat-button img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
+  #cat-button svg {
+    width: 86%;
+    height: 86%;
     display: block;
     pointer-events: none;
-    -webkit-user-drag: none;
-  }
-
-  /* Картинка при клике скрыта по умолчанию, показывается поверх обычной */
-  #cat-img-click,
-  #cat-img-sleepy,
-  #cat-img-sad,
-  #cat-img-dirty,
-  #cat-img-hungry,
-  #cat-img-happy {
-    position: absolute;
-    top: 0;
-    left: 0;
-    opacity: 0;
-    transition: opacity 0.2s ease;
+    filter: drop-shadow(0 4px 8px rgba(92, 68, 37, 0.18));
+    animation: kuzya-bob 3.4s ease-in-out infinite;
   }
 
   #cat-button.pressed {
     transform: scale(0.93) translateY(8px);
-    box-shadow:
-      0 5px 0 #e07b00,
-      0 10px 18px rgba(224, 123, 0, 0.4),
-      inset 0 0 0 6px rgba(255, 255, 255, 0.55);
+    box-shadow: 0 4px 12px rgba(92, 68, 37, 0.30), inset 0 0 0 5px #FFB347;
   }
 
-  /* --- Тамагочи-состояния Кузи (приоритет ниже, чем pressed) --- */
-  #cat-button.state-sleepy #cat-img-normal { opacity: 0; }
-  #cat-button.state-sleepy #cat-img-sleepy { opacity: 1; }
+  /* Группы состояний (наложения поверх базового Кузи) */
+  #cat-button .g-state { opacity: 0; transition: opacity 0.18s ease; }
+  #cat-button.pressed .g-click,
+  #cat-button.state-sleepy .g-sleepy,
+  #cat-button.state-hungry .g-hungry,
+  #cat-button.state-dirty .g-dirty,
+  #cat-button.state-sad .g-sad,
+  #cat-button.state-happy .g-happy { opacity: 1; }
 
-  #cat-button.state-hungry #cat-img-normal { opacity: 0; }
-  #cat-button.state-hungry #cat-img-hungry { opacity: 1; }
-
-  #cat-button.state-dirty #cat-img-normal { opacity: 0; }
-  #cat-button.state-dirty #cat-img-dirty { opacity: 1; }
-
-  #cat-button.state-sad #cat-img-normal { opacity: 0; }
-  #cat-button.state-sad #cat-img-sad { opacity: 1; }
-
-  #cat-button.state-happy #cat-img-normal { opacity: 0; }
-  #cat-button.state-happy #cat-img-happy { opacity: 1; }
-
-  /* При тапе всегда показываем радостную реакцию, даже если Кузя грустный/сонный/грязный/голодный */
-  #cat-button.pressed #cat-img-click {
-    opacity: 1;
+  /* Открытые глаза прячем, когда состояние рисует свои */
+  #cat-button .k-eyes-open {
+    transition: opacity 0.15s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  #cat-button.pressed .k-eyes-open,
+  #cat-button.state-sleepy .k-eyes-open,
+  #cat-button.state-sad .k-eyes-open,
+  #cat-button.state-happy .k-eyes-open { opacity: 0; }
+  #cat-button:not(.pressed):not(.state-sleepy):not(.state-sad):not(.state-happy) .k-eyes-open {
+    animation: kuzya-blink 4.6s infinite 1s;
   }
 
-  #cat-button.pressed #cat-img-normal,
-  #cat-button.pressed #cat-img-sleepy,
-  #cat-button.pressed #cat-img-sad,
-  #cat-button.pressed #cat-img-dirty,
-  #cat-button.pressed #cat-img-hungry,
-  #cat-button.pressed #cat-img-happy {
-    opacity: 0;
+  /* Хвост машет, Кузя чуть покачивается */
+  #cat-button .k-tail {
+    transform-box: fill-box;
+    transform-origin: 12% 88%;
+    animation: kuzya-tail 2.9s ease-in-out infinite;
   }
+
+  @keyframes kuzya-blink { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
+  @keyframes kuzya-tail { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(8deg); } }
+  @keyframes kuzya-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 
   #cat-button.tired {
     filter: grayscale(0.7) brightness(0.85);
@@ -372,6 +365,88 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     100% { opacity: 0; transform: translate(-50%, -130px) scale(1.5) rotate(-4deg); }
   }
 
+  /* Частицы при клике: лапки, искры, сердечки */
+  .k-particle {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    z-index: 19;
+    background-size: contain;
+    background-repeat: no-repeat;
+    animation: k-drift 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  .k-p-paw   { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23F9A03F'%3E%3Cellipse cx='12' cy='15.5' rx='5' ry='4.4'/%3E%3Ccircle cx='5.5' cy='10.5' r='2.3'/%3E%3Ccircle cx='9.3' cy='7.6' r='2.3'/%3E%3Ccircle cx='14.7' cy='7.6' r='2.3'/%3E%3Ccircle cx='18.5' cy='10.5' r='2.3'/%3E%3C/g%3E%3C/svg%3E"); }
+  .k-p-heart { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21 C7 16.5 3 13.5 3 9.5 C3 6.8 5 5 7.3 5 C9 5 10.8 6 12 8 C13.2 6 15 5 16.7 5 C19 5 21 6.8 21 9.5 C21 13.5 17 16.5 12 21 Z' fill='%23FF5C8A'/%3E%3C/svg%3E"); }
+  .k-p-spark { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z' fill='%23FFB347'/%3E%3C/svg%3E"); }
+
+  @keyframes k-drift {
+    0%   { opacity: 0; transform: translate(-50%, 0) scale(0.5) rotate(0deg); }
+    22%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -72px) scale(1.15) rotate(18deg); }
+  }
+
+  .k-flash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 18;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 70%);
+    animation: k-flash 0.32s ease-out forwards;
+  }
+
+  @keyframes k-flash {
+    0%   { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* ============================================================
+     ЗАГРУЗОЧНЫЙ ЭКРАН
+     ============================================================ */
+  #boot {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #FFF6E8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    transition: opacity 0.45s ease;
+  }
+
+  #boot.hide {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .boot-paw {
+    width: 84px;
+    height: 84px;
+    animation: boot-pulse 1s ease-in-out infinite;
+  }
+
+  .boot-paw svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .boot-text {
+    font-weight: 900;
+    font-size: 20px;
+    color: #B5722F;
+  }
+
+  @keyframes boot-pulse {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50%      { transform: scale(1.14) rotate(-8deg); }
+  }
+
   #stats-mini {
     display: flex;
     gap: 10px;
@@ -406,13 +481,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     display: flex;
     align-items: center;
     gap: 12px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 14px rgba(92,68,37,0.10);
     border: 2px solid transparent;
     transition: transform 0.15s ease;
   }
 
   .upgrade-card:active {
     transform: scale(0.97);
+  }
+
+  .upgrade-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: #FFF3E0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .upgrade-icon svg {
+    width: 30px;
+    height: 30px;
   }
 
   .upgrade-info {
@@ -444,11 +535,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     border: none;
     border-radius: 14px;
     padding: 10px 12px;
-    background: linear-gradient(135deg, #7ed957, #4fbf3c);
+    background: linear-gradient(135deg, #FFB347, #FF8C1A);
     color: #fff;
     font-weight: 800;
     font-size: 13px;
-    box-shadow: 0 4px 0 #349421;
+    box-shadow: 0 4px 0 #E07B00;
     cursor: pointer;
     min-width: 78px;
     transition: transform 0.08s ease;
@@ -456,7 +547,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   .buy-btn:active {
     transform: translateY(3px);
-    box-shadow: 0 1px 0 #349421;
+    box-shadow: 0 1px 0 #E07B00;
   }
 
   .buy-btn:disabled {
@@ -474,7 +565,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     display: flex;
     align-items: center;
     gap: 14px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 14px rgba(92,68,37,0.10);
   }
 
   .stats-card .label {
@@ -531,9 +622,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     transition: width 0.4s ease, background 0.4s ease;
   }
 
-  #satiety-bar-fill { background: linear-gradient(90deg, #ffb347, #ff8c1a); }
-  #cleanliness-bar-fill { background: linear-gradient(90deg, #7ec9f2, #4fa8e8); }
-  #mood-bar-fill { background: linear-gradient(90deg, #ff9ec7, #ff5ca8); }
+  .need-bar-fill { background: linear-gradient(90deg, #FFB347, #FF8C1A); }
 
   /* Карточка действия по уходу за Кузей */
   .care-action-card {
@@ -544,7 +633,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     display: flex;
     align-items: center;
     gap: 12px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 14px rgba(92,68,37,0.10);
   }
 
   .care-action-info {
@@ -569,11 +658,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     border: none;
     border-radius: 14px;
     padding: 10px 12px;
-    background: linear-gradient(135deg, #7ed957, #4fbf3c);
+    background: linear-gradient(135deg, #FFB347, #FF8C1A);
     color: #fff;
     font-weight: 800;
     font-size: 12px;
-    box-shadow: 0 4px 0 #349421;
+    box-shadow: 0 4px 0 #E07B00;
     cursor: pointer;
     min-width: 84px;
     line-height: 1.3;
@@ -582,7 +671,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   .care-action-btn:active {
     transform: translateY(3px);
-    box-shadow: 0 1px 0 #349421;
+    box-shadow: 0 1px 0 #E07B00;
   }
 
   .care-action-btn:disabled {
@@ -634,7 +723,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     padding: 16px;
     border: none;
     border-radius: 20px;
-    background: linear-gradient(135deg, #ff8c1a, #ff5ca8);
+    background: linear-gradient(135deg, #FFB347, #FF8C1A);
     color: #fff;
     font-weight: 800;
     font-size: 16px;
@@ -752,7 +841,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 
   .nav-btn .nav-icon {
-    font-size: 24px;
+    display: block;
+  }
+
+  .nav-btn .nav-icon svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+    margin: 0 auto;
   }
 
   .nav-btn.active {
@@ -775,6 +871,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N58HKW58"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+<!-- Загрузочный экран -->
+<div id="boot">
+  <div class="boot-paw">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#FF8C1A">
+        <ellipse cx="50" cy="64" rx="21" ry="17"/>
+        <ellipse cx="26" cy="42" rx="9" ry="11"/>
+        <ellipse cx="41" cy="32" rx="9" ry="11"/>
+        <ellipse cx="59" cy="32" rx="9" ry="11"/>
+        <ellipse cx="74" cy="42" rx="9" ry="11"/>
+      </g>
+    </svg>
+  </div>
+  <div class="boot-text">Мурррр...</div>
+</div>
 
 <div id="app">
 
@@ -800,13 +912,90 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div id="cat-zone">
           <div id="cat-button">
             <div id="speech-bubble"></div>
-            <img id="cat-img-normal" src="cat-normal.jpg" alt="Кузя">
-            <img id="cat-img-click" src="cat-click.jpg" alt="Кузя радуется">
-            <img id="cat-img-sleepy" src="cat-sleepy.jpg" alt="Кузя спит">
-            <img id="cat-img-sad" src="cat-sad.jpg" alt="Кузя грустит">
-            <img id="cat-img-dirty" src="cat-dirty.jpg" alt="Кузя грязный">
-            <img id="cat-img-hungry" src="cat-hungry.jpg" alt="Кузя голодный">
-            <img id="cat-img-happy" src="cat-happy.jpg" alt="Кузя очень счастлив">
+            <svg id="kuzya-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Кузя">
+              <!-- хвост -->
+              <g class="k-tail">
+                <path d="M140,166 Q178,164 174,132 Q172,118 160,114" stroke="#F9A03F" stroke-width="15" fill="none" stroke-linecap="round"/>
+                <circle cx="172" cy="148" r="4.5" fill="#E8853B"/>
+                <circle cx="166" cy="121" r="4.5" fill="#E8853B"/>
+              </g>
+              <!-- тело -->
+              <ellipse cx="100" cy="141" rx="53" ry="41" fill="#F9A03F"/>
+              <path d="M62,124 q7,9 5,18" stroke="#E8853B" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <path d="M138,124 q-7,9 -5,18" stroke="#E8853B" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <ellipse cx="100" cy="150" rx="29" ry="25" fill="#FFF3E0"/>
+              <ellipse cx="77" cy="179" rx="13" ry="8" fill="#F9A03F"/>
+              <ellipse cx="123" cy="179" rx="13" ry="8" fill="#F9A03F"/>
+              <path d="M72,176 v6 M82,176 v6 M118,176 v6 M128,176 v6" stroke="#E8853B" stroke-width="2" stroke-linecap="round"/>
+              <!-- голова -->
+              <path d="M60,50 L56,14 L92,32 Z" fill="#F9A03F"/>
+              <path d="M66,44 L63,24 L84,34 Z" fill="#FF8A70"/>
+              <path d="M140,50 L144,14 L108,32 Z" fill="#F9A03F"/>
+              <path d="M134,44 L137,24 L116,34 Z" fill="#FF8A70"/>
+              <circle cx="100" cy="79" r="54" fill="#F9A03F"/>
+              <path d="M91,31 l3,11 M100,29 v12 M109,31 l-3,11" stroke="#E8853B" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="100" cy="97" rx="25" ry="16" fill="#FFF3E0"/>
+              <!-- усы -->
+              <path d="M75,93 L57,88 M75,96 L55,96 M75,99 L57,105 M125,93 L143,88 M125,96 L145,96 M125,99 L143,105" stroke="#B5722F" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+              <!-- базовые открытые глаза -->
+              <g class="k-eyes-open">
+                <circle cx="80" cy="73" r="7" fill="#4A3421"/>
+                <circle cx="120" cy="73" r="7" fill="#4A3421"/>
+                <circle cx="82.5" cy="70.8" r="2.3" fill="#FFFFFF"/>
+                <circle cx="122.5" cy="70.8" r="2.3" fill="#FFFFFF"/>
+              </g>
+              <!-- нос и ротик -->
+              <path d="M95,92 L105,92 L100,98 Z" fill="#FF8A70"/>
+              <path d="M100,98 q-2,5 -7,5 M100,98 q2,5 7,5" stroke="#4A3421" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <!-- СОСТОЯНИЕ: тап (радость) -->
+              <g class="g-state g-click">
+                <path d="M71,74 q9,-9 18,0 M111,74 q9,-9 18,0" stroke="#4A3421" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+                <path d="M91,101 q9,10 18,0" stroke="#4A3421" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                <circle cx="63" cy="95" r="6" fill="#FFB09A"/>
+                <circle cx="137" cy="95" r="6" fill="#FFB09A"/>
+                <path d="M34,28 l3,9 9,3 -9,3 -3,9 -3,-9 -9,-3 9,-3 Z" fill="#FFB347"/>
+                <path d="M168,44 l2.4,7.6 7.6,2.4 -7.6,2.4 -2.4,7.6 -2.4,-7.6 -7.6,-2.4 7.6,-2.4 Z" fill="#FFB347"/>
+              </g>
+              <!-- СОСТОЯНИЕ: сонный -->
+              <g class="g-state g-sleepy">
+                <path d="M71,74 q9,7 18,0 M111,74 q9,7 18,0" stroke="#4A3421" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+                <path d="M96,100 q4,4 8,0" stroke="#4A3421" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                <text x="140" y="36" font-size="13" font-weight="900" fill="#B5722F">z</text>
+                <text x="152" y="26" font-size="17" font-weight="900" fill="#B5722F">z</text>
+                <text x="166" y="16" font-size="22" font-weight="900" fill="#B5722F">z</text>
+              </g>
+              <!-- СОСТОЯНИЕ: грустный -->
+              <g class="g-state g-sad">
+                <path d="M68,63 L86,58 M132,63 L114,58" stroke="#4A3421" stroke-width="3" stroke-linecap="round"/>
+                <path d="M71,71 q9,9 18,3 M111,71 q9,9 18,3" stroke="#4A3421" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+                <path d="M120,84 C125,93 124,101 120,101 C116,101 115,93 120,84 Z" fill="#7EC9F2"/>
+                <path d="M93,104 q7,-6 14,0" stroke="#4A3421" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              </g>
+              <!-- СОСТОЯНИЕ: грязный -->
+              <g class="g-state g-dirty">
+                <ellipse cx="74" cy="58" rx="7" ry="4.5" fill="#8D8D8D" opacity="0.55"/>
+                <ellipse cx="128" cy="112" rx="9" ry="6" fill="#8D8D8D" opacity="0.55"/>
+                <ellipse cx="84" cy="124" rx="10" ry="6" fill="#8D8D8D" opacity="0.55"/>
+                <ellipse cx="133" cy="146" rx="8" ry="5" fill="#8D8D8D" opacity="0.55"/>
+                <ellipse cx="90" cy="158" rx="11" ry="7" fill="#8D8D8D" opacity="0.55"/>
+                <path d="M82,28 l5,-9 M93,25 l2,-10 M104,26 l-2,-9 M115,29 l-6,-8" stroke="#8D8D8D" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <!-- СОСТОЯНИЕ: голодный -->
+              <g class="g-state g-hungry">
+                <ellipse cx="100" cy="171" rx="24" ry="5.5" fill="#FFF3E0" stroke="#E8853B" stroke-width="2"/>
+                <path d="M78,171 Q80,189 100,189 Q120,189 122,171 Z" fill="#E8853B"/>
+              </g>
+              <!-- СОСТОЯНИЕ: очень счастливый -->
+              <g class="g-state g-happy">
+                <path d="M71,74 q9,-9 18,0 M111,74 q9,-9 18,0" stroke="#4A3421" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+                <path d="M91,101 q9,10 18,0" stroke="#4A3421" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                <circle cx="63" cy="95" r="6" fill="#FFB09A"/>
+                <circle cx="137" cy="95" r="6" fill="#FFB09A"/>
+                <path d="M8,13.5 C3,9.5 0,6.5 0,3.8 C0,1.3 2,0 3.8,0 C5.3,0 7,1 8,3 C9,1 10.7,0 12.2,0 C14,0 16,1.3 16,3.8 C16,6.5 13,9.5 8,13.5 Z" fill="#FF5C8A" transform="translate(28,18) scale(1.15)"/>
+                <path d="M8,13.5 C3,9.5 0,6.5 0,3.8 C0,1.3 2,0 3.8,0 C5.3,0 7,1 8,3 C9,1 10.7,0 12.2,0 C14,0 16,1.3 16,3.8 C16,6.5 13,9.5 8,13.5 Z" fill="#FF5C8A" transform="translate(150,12) scale(0.85) rotate(14)"/>
+                <path d="M8,13.5 C3,9.5 0,6.5 0,3.8 C0,1.3 2,0 3.8,0 C5.3,0 7,1 8,3 C9,1 10.7,0 12.2,0 C14,0 16,1.3 16,3.8 C16,6.5 13,9.5 8,13.5 Z" fill="#FF5C8A" transform="translate(166,58) scale(0.65)"/>
+              </g>
+            </svg>
           </div>
       </div>
 
@@ -822,57 +1011,63 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>Улучшения для Кузи</h2>
 
       <div class="upgrade-card">
+        <div class="upgrade-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#B5722F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5 12 19.5M12 3.5 17.5 18.5M17.5 4.5 21.5 16"/></svg></div>
         <div class="upgrade-info">
           <div class="upgrade-title">Острые коготки</div>
-          <div class="upgrade-desc">+1 муркоин за каждый клик</div>
+          <div class="upgrade-desc">Царап! Каждый твой тап приносит +1 муркоин</div>
           <div class="upgrade-level">Уровень: <span id="lvl-claws">0</span></div>
         </div>
-        <button class="buy-btn" id="buy-claws">Купить<br><span id="price-claws">0</span></button>
+        <button class="buy-btn" id="buy-claws">Купить<br><span id="price-claws">25</span></button>
       </div>
 
       <div class="upgrade-card">
+        <div class="upgrade-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#B5722F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3.5 7 7h10l-1.5-3.5"/><path d="M7 7v12.5a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V7"/><path d="M7 13c3 1.5 7 1.5 10 0"/></svg></div>
         <div class="upgrade-info">
           <div class="upgrade-title">Вкусное молочко</div>
-          <div class="upgrade-desc">+100 к запасу энергии</div>
+          <div class="upgrade-desc">+100 к запасу энергии — Кузя не устаёт играть</div>
           <div class="upgrade-level">Уровень: <span id="lvl-milk">0</span></div>
         </div>
-        <button class="buy-btn" id="buy-milk">Купить<br><span id="price-milk">0</span></button>
+        <button class="buy-btn" id="buy-milk">Купить<br><span id="price-milk">20</span></button>
       </div>
 
       <div class="upgrade-card">
+        <div class="upgrade-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#B5722F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.6"/><path d="M5 11.5 3.8 8.6 6.6 9.8M11 11.5l1.2-2.9-2.8 1.2"/><circle cx="17" cy="9.5" r="3.8"/><path d="M14.8 6.8 13.8 4.6l1.9.9M19.2 6.8l1-2.2-1.9.9"/></svg></div>
         <div class="upgrade-info">
           <div class="upgrade-title">Друзья Кузи</div>
-          <div class="upgrade-desc">+1 муркоин в секунду сам по себе</div>
+          <div class="upgrade-desc">Приятели приносят +1 муркоин в секунду, даже пока ты спишь</div>
           <div class="upgrade-level">Уровень: <span id="lvl-friends">0</span></div>
         </div>
-        <button class="buy-btn" id="buy-friends">Купить<br><span id="price-friends">0</span></button>
+        <button class="buy-btn" id="buy-friends">Купить<br><span id="price-friends">50</span></button>
       </div>
 
       <div class="upgrade-card">
+        <div class="upgrade-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#B5722F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M7.7 9.8 4 7.5c.8 2.6.8 4.4 0 7l3.7-2.3M16.3 9.8 20 7.5c-.8 2.6-.8 4.4 0 7l-3.7-2.3"/><path d="M12 8.2v7.6" stroke-dasharray="2.4 2.6"/></svg></div>
         <div class="upgrade-info">
           <div class="upgrade-title">Волшебная конфета</div>
-          <div class="upgrade-desc">Шанс на КРИТ-клик: x3 муркоина!</div>
+          <div class="upgrade-desc">Иногда тап попадает в точку — КРИТ x3!</div>
           <div class="upgrade-level">Шанс крита: <span id="lvl-candy">0%</span></div>
         </div>
-        <button class="buy-btn" id="buy-candy">Купить<br><span id="price-candy">0</span></button>
+        <button class="buy-btn" id="buy-candy">Купить<br><span id="price-candy">80</span></button>
       </div>
 
       <div class="upgrade-card">
+        <div class="upgrade-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#B5722F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 5.5 13.5h5L10 21.5l8-11h-5l1.5-8Z"/></svg></div>
         <div class="upgrade-info">
           <div class="upgrade-title">Быстрые лапки</div>
-          <div class="upgrade-desc">+1 к восстановлению энергии в минуту</div>
+          <div class="upgrade-desc">Отдых восстанавливает энергию на +1/мин быстрее</div>
           <div class="upgrade-level">Уровень: <span id="lvl-speedy">0</span></div>
         </div>
-        <button class="buy-btn" id="buy-speedy">Купить<br><span id="price-speedy">0</span></button>
+        <button class="buy-btn" id="buy-speedy">Купить<br><span id="price-speedy">60</span></button>
       </div>
 
       <div class="upgrade-card">
+        <div class="upgrade-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#B5722F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 0 1 16 0M7.5 17a4.5 4.5 0 0 1 9 0"/><path d="M2.5 20.5h4M17.5 20.5h4"/></svg></div>
         <div class="upgrade-info">
           <div class="upgrade-title">Радужный ошейник</div>
-          <div class="upgrade-desc">+10% ко всем доходам сразу</div>
+          <div class="upgrade-desc">Модный аксессуар: все доходы +10%</div>
           <div class="upgrade-level">Бонус: <span id="lvl-rainbow">+0%</span></div>
         </div>
-        <button class="buy-btn" id="buy-rainbow">Купить<br><span id="price-rainbow">0</span></button>
+        <button class="buy-btn" id="buy-rainbow">Купить<br><span id="price-rainbow">150</span></button>
       </div>
     </div>
 
@@ -1022,19 +1217,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- ===================== НИЖНЕЕ МЕНЮ ===================== -->
   <div id="nav">
     <button class="nav-btn active" data-screen="screen-home">
-      <span class="nav-icon">🏠</span>
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.5l9 7.7"/><path d="M5.5 9.8V20h4.6v-5.2h3.8V20h4.6V9.8"/></svg></span>
       Главная
     </button>
     <button class="nav-btn" data-screen="screen-care">
-      <span class="nav-icon">🐾</span>
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16.4" rx="5.2" ry="4.5"/><circle cx="5.6" cy="11" r="2.4"/><circle cx="9.4" cy="8" r="2.4"/><circle cx="14.6" cy="8" r="2.4"/><circle cx="18.4" cy="11" r="2.4"/></svg></span>
       Забота
     </button>
     <button class="nav-btn" data-screen="screen-shop">
-      <span class="nav-icon">🚀</span>
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h16l-1.7 9.3a1.6 1.6 0 0 1-1.6 1.2H7.3a1.6 1.6 0 0 1-1.6-1.2L4 9.5Z"/><path d="M8.5 9.5 11 4.5m4.5 5L13 4.5"/><path d="M9.5 13v3m5-3v3"/></svg></span>
       Улучшения
     </button>
     <button class="nav-btn" data-screen="screen-stats">
-      <span class="nav-icon">🏆</span>
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8L12 2.8Z"/></svg></span>
       Стата
     </button>
   </div>
@@ -1356,16 +1551,21 @@ function getPetState() {
   return 'normal';
 }
 
+// Наборы фраз для каждого состояния — Кузя повторяется реже
+const SPEECH_PHRASES = {
+  sleepy: ['Зевает... пора спать!', 'Глазки закрываются...', 'Так хочется вздремнуть...'],
+  hungry: ['Мяу! Хочу рыбку!', 'Миска пустая, обидно...', 'Кушать-кушать!'],
+  dirty: ['Кажется, пора помыться...', 'Лапки не блестят совсем...', 'Фу, пыль в усах!'],
+  sad: ['Мне немного грустно...', 'Погладь меня, пожалуйста...', 'Скучно без тебя...'],
+  happy: ['Мурррр! Обожаю тебя!', 'Счастье переполняет!', 'Ты — лучший друг!'],
+  normal: ['Мяу-мяу!', 'Мур-мур-мур!', 'Погладь меня ещё!', 'Ты пришёл! Ура!']
+};
+
 // Подбираем фразу-пузырь для текущего состояния Кузи
 function getSpeechPhrase() {
   const petState = getPetState();
-
-  if (petState === 'sleepy') return 'Зевает... пора спать!';
-  if (petState === 'hungry') return 'Мяу! Хочу рыбку!';
-  if (petState === 'dirty') return 'Кажется, пора помыться...';
-  if (petState === 'sad') return 'Мне немного грустно...';
-  if (petState === 'happy') return 'Мурррр! Обожаю тебя!';
-  return 'Мяу-мяу!';
+  const phrases = SPEECH_PHRASES[petState] || SPEECH_PHRASES.normal;
+  return phrases[Math.floor(Math.random() * phrases.length)];
 }
 
 // Проверяем и обновляем стрик хорошего ухода (раз в календарный день)
@@ -1619,6 +1819,29 @@ function spawnFlyText(amount, event, isCrit) {
 
   // Удаляем элемент после завершения анимации
   setTimeout(() => el.remove(), 900);
+
+  // Мелкие частицы вокруг точки клика: лапки и искры, на крите — сердечки и вспышка
+  spawnParticles(zone, x, y, isCrit);
+}
+
+function spawnParticles(zone, x, y, isCrit) {
+  const kinds = isCrit ? ['heart', 'heart', 'paw', 'paw', 'spark'] : ['paw', 'spark'];
+  kinds.forEach((kind, i) => {
+    const p = document.createElement('div');
+    p.className = 'k-particle k-p-' + kind;
+    p.style.left = (x + (Math.random() * 64 - 32)) + 'px';
+    p.style.top = (y + (Math.random() * 26 - 12)) + 'px';
+    p.style.animationDelay = (i * 45) + 'ms';
+    zone.appendChild(p);
+    setTimeout(() => p.remove(), 900);
+  });
+
+  if (isCrit) {
+    const f = document.createElement('div');
+    f.className = 'k-flash';
+    zone.appendChild(f);
+    setTimeout(() => f.remove(), 320);
+  }
 }
 
 /* ================================================================
@@ -1963,6 +2186,37 @@ function updateSoundIcon() {
    с запасными вариантами для браузеров, которые его не поддерживают.
    ================================================================ */
 
+// Готовим картинку Кузи для карточки шеринга: клонируем SVG со страницы,
+// оставляем базу + группу "очень счастливый", сериализуем в data-URL
+let shareCatImg = null;
+function getShareCatImg() {
+  if (!shareCatImg) {
+    const src = document.getElementById('kuzya-svg');
+    if (src) {
+      const clone = src.cloneNode(true);
+      clone.setAttribute('width', '200');
+      clone.setAttribute('height', '200');
+      clone.removeAttribute('id');
+      clone.querySelectorAll('.g-state').forEach(g => {
+        if (!g.classList.contains('g-happy')) g.remove();
+      });
+      const openEyes = clone.querySelector('.k-eyes-open');
+      if (openEyes) openEyes.remove();
+      const markup = new XMLSerializer().serializeToString(clone);
+      shareCatImg = new Image();
+      shareCatImg.onload = () => drawShareCard(); // перерисуем карточку, когда картинка готова
+      shareCatImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(markup);
+    }
+  }
+  return shareCatImg;
+}
+
+// Предзагрузка фирменного шрифта для canvas-карточки
+if (document.fonts && document.fonts.load) {
+  document.fonts.load('900 42px Nunito');
+  document.fonts.load('800 22px Nunito');
+}
+
 // Рисуем карточку-достижение на canvas: градиентный фон, счастливый Кузя, статистика
 function drawShareCard() {
   const canvas = document.getElementById('share-canvas');
@@ -1982,14 +2236,14 @@ function drawShareCard() {
   // Заголовок игры
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 42px Arial, sans-serif';
+  ctx.font = '900 42px Nunito, Arial, sans-serif';
   ctx.shadowColor = 'rgba(0,0,0,0.15)';
   ctx.shadowBlur = 6;
   ctx.fillText('Кузя Кликер', W / 2, 65);
   ctx.shadowBlur = 0;
 
-  // Круглая картинка Кузи (берём уже загруженную счастливую версию прямо со страницы)
-  const catImg = document.getElementById('cat-img-happy');
+  // Круглая картинка Кузи (счастливая версия нашего SVG-персонажа)
+  const catImg = getShareCatImg();
   const catSize = 300;
   const catX = W / 2 - catSize / 2;
   const catY = 95;
@@ -2018,11 +2272,11 @@ function drawShareCard() {
 
   // Главная цифра — баланс муркоинов (по центру карточки)
   ctx.fillStyle = '#d9720b';
-  ctx.font = 'bold 56px Arial, sans-serif';
+  ctx.font = '900 56px Nunito, Arial, sans-serif';
   ctx.fillText(formatNumber(state.balance), W / 2, cardY + cardH / 2 + 10);
 
   ctx.fillStyle = '#6b5b3f';
-  ctx.font = 'bold 22px Arial, sans-serif';
+  ctx.font = '800 22px Nunito, Arial, sans-serif';
   ctx.fillText('муркоинов заработано', W / 2, cardY + cardH / 2 + 46);
 }
 
@@ -2214,6 +2468,17 @@ function initGame() {
 }
 
 // Стартуем игру после загрузки страницы
+// Прячем загрузочный экран, когда всё готово
+window.addEventListener('load', () => {
+  const bootEl = document.getElementById('boot');
+  if (bootEl) {
+    setTimeout(() => {
+      bootEl.classList.add('hide');
+      setTimeout(() => bootEl.remove(), 500);
+    }, 400);
+  }
+});
+
 document.addEventListener('DOMContentLoaded', initGame);
 </script>
 
