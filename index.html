@@ -57,7 +57,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 
   body {
-    background: #ffb347 url("background.jpg") center / cover no-repeat;
+    background: #8a6a45 url("sofa.jpg") center / cover no-repeat;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -74,8 +74,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     height: 100dvh;  /* динамическая высота — учитывает скрытие/появление адресной строки */
     max-height: 900px;
     background:
-      linear-gradient(180deg, rgba(255, 246, 224, 0.35) 0%, rgba(255, 227, 176, 0.35) 100%),
-      #ffe3b0 url("background.jpg") center / cover no-repeat;
+      linear-gradient(180deg, rgba(255, 246, 224, 0.25) 0%, rgba(255, 227, 176, 0.25) 100%),
+      #8a6a45 url("sofa.jpg") center / cover no-repeat;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -222,29 +222,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     width: 100%;
   }
 
-  /* Сцена: диван, на котором сидит Кузя */
-  #cat-scene {
-    position: relative;
-    width: min(62vw, 280px);
-    margin: 0 auto;
-  }
-
-  #sofa-img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 24px;
-    box-shadow: 0 16px 36px rgba(90, 60, 20, 0.35);
-    user-select: none;
-    -webkit-user-drag: none;
-  }
-
-  /* Кузя-спрайт сидит на диване (по нему тапаем) */
+  /* Кузя-спрайт сидит на диване с фона (по нему тапаем) */
   #cat-button {
     position: absolute;
     left: 50%;
-    bottom: 42%;
-    width: 54%;
+    bottom: 50%;
+    width: clamp(130px, 36vw, 175px);
     transform: translateX(-50%);
     cursor: pointer;
     transition: transform 0.08s ease;
@@ -808,8 +791,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div id="tired-message">Кузя устал, подожди!</div>
 
       <div id="cat-zone">
-        <div id="cat-scene">
-          <img id="sofa-img" src="sofa.jpg" alt="Диван Кузи">
           <div id="cat-button">
             <div id="speech-bubble"></div>
             <img id="cat-img-normal" src="cat-normal.png" alt="Кузя">
@@ -820,7 +801,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <img id="cat-img-hungry" src="cat-hungry.png" alt="Кузя голодный">
             <img id="cat-img-happy" src="cat-happy.png" alt="Кузя очень счастлив">
           </div>
-        </div>
       </div>
 
       <div id="stats-mini">
