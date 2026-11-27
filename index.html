@@ -57,7 +57,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 
   body {
-    background: linear-gradient(160deg, #ffe29a 0%, #ffb347 35%, #7ec9f2 100%);
+    background: #ffb347 url("background.jpg") center / cover no-repeat;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -73,7 +73,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     height: 100vh;   /* запасной вариант для старых браузеров */
     height: 100dvh;  /* динамическая высота — учитывает скрытие/появление адресной строки */
     max-height: 900px;
-    background: linear-gradient(180deg, #fff6e0 0%, #ffe3b0 100%);
+    background:
+      linear-gradient(180deg, rgba(255, 246, 224, 0.35) 0%, rgba(255, 227, 176, 0.35) 100%),
+      #ffe3b0 url("background.jpg") center / cover no-repeat;
     display: flex;
     flex-direction: column;
     overflow: hidden;
